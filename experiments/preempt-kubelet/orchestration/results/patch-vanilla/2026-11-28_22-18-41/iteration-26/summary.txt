@@ -1,0 +1,6 @@
+Run kubelet-logs: 80 pods, mode: bands disabled
+
+band      pods      avg wait      max wait  avg creation   arrival->1st sync end
+high        10        1.5 ms       12.9 ms     8990.4 ms               8997.3 ms
+medium      35        0.9 ms        6.6 ms     7165.9 ms               7169.7 ms
+low         35        1.0 ms       14.5 ms     6521.7 ms               6525.2 ms
