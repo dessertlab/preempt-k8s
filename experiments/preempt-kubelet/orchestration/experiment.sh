@@ -37,7 +37,8 @@ NODE_IP=""
 ANALYSIS_SCRIPT="/root/analyze-bands-feature.py"
 
 WINDOW_MARGIN=20
-RUNNING_TIMEOUT=60
+RUNNING_TIMEOUT=120
+CLEANUP_TIMEOUT=120
 
 # Parse command line flags
 while getopts ":e:n:s:i:o:r:c:l:q:p:h" opt; do
@@ -370,7 +371,7 @@ if [ "$OFFSET" -gt 0 ]; then
         exit 1
     fi
 else
-    if kubectl exec "$QUERY_POD_NAME" -n "$NAMESPACE" -- test -e "$RESULTS_DIR"; then
+    if kubectl exec "$QUERY_POD_NAME" -n "$NAMESPACE" -- test -e "$RESULTS_DIR" 2>/dev/null; then
         echo "Error: Results directory '$RESULTS_DIR' already exists" >&2
         exit 1
     fi
@@ -466,10 +467,9 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting cpu interference load on control plane..."
         CP_CPUS=$(nproc)
         stress-ng --cpu $(( CP_CPUS > 1 ? CP_CPUS - 1 : 1 )) &>/dev/null &
-        CPU_STRESS_PID=$!
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting cpu interference load on experiment worker node..."
-        NODE_CPU_STRESS_PID=$(ssh root@"${NODE_IP}" \
-            'n=$(nproc); [ "$n" -gt 1 ] && n=$((n - 1)); nohup stress-ng --cpu "$n" >/dev/null 2>&1 & echo $!')
+        ssh root@"${NODE_IP}" \
+            'n=$(nproc); [ "$n" -gt 1 ] && n=$((n - 1)); nohup stress-ng --cpu "$n" >/dev/null 2>&1 &'
         sleep 10
     fi
 
@@ -521,8 +521,8 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
     # Iteration clean up: cpu interfering load on control plane and experiment worker node
     if [ "$DEPLOY_STRESS" == "true" ]; then
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] Stopping cpu interference load on control plane and experiment worker node..."
-        kill "$CPU_STRESS_PID" 2>/dev/null || true
-        ssh root@"${NODE_IP}" "kill $NODE_CPU_STRESS_PID" 2>/dev/null || true
+        pkill stress-ng 2>/dev/null || true
+        ssh root@"${NODE_IP}" "pkill stress-ng" 2>/dev/null || true
     fi
 
     # Iteration clean up: delete all resources (interfering and KSVCs)
@@ -532,7 +532,6 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
         DELETE_ARGS+=(-f "$f")
     done
     kubectl delete "${DELETE_ARGS[@]}" --ignore-not-found --wait=false &>/dev/null
-    CLEANUP_TIMEOUT=60
     DEADLINE=$((SECONDS + CLEANUP_TIMEOUT))
     while true; do
         kubectl delete pod -n "$NAMESPACE" -l "$KSVC_SELECTOR" \
@@ -560,7 +559,7 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
 
     # We query Loki to retrieve control plane logs and save them to persistent storage
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Querying Loki for control plane logs..."
-    LOKI_QUERY="{job=\"kubernetes-audit\"} | json "
+    LOKI_QUERY='{job="kubernetes-audit"}'
     curl -G -sSf "http://${LOKI_IP_ADDRESS}:3100/loki/api/v1/query_range" \
         --data-urlencode "query=$LOKI_QUERY" \
         --data-urlencode "start=$START_TIME" \
@@ -595,9 +594,9 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Flushing page cache on all nodes..."
 
     sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null 2>&1
-    ssh root@143.225.229.231 "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches" >/dev/null 2>&1
+    ssh root@192.168.10.10 "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches" >/dev/null 2>&1
     ssh root@"${NODE_IP}" "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches" >/dev/null 2>&1
-    ssh root@143.225.229.233 "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches" >/dev/null 2>&1
+    ssh root@192.168.10.12 "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches" >/dev/null 2>&1
 
     # Iteration completed, results saved
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Results saved to $RESULTS_DIR!"

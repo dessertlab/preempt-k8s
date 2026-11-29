@@ -1,14 +1,17 @@
-apiVersion: serving.knative.dev/v1
-kind: Service
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
   namespace: ${NAMESPACE}
 spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
   template:
     metadata:
-      annotations:
-        autoscaling.knative.dev/minScale: "0"
-        autoscaling.knative.dev/maxScale: "1"
+      labels:
+        app: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
     spec:
       affinity:
         nodeAffinity:
@@ -20,6 +23,7 @@ spec:
                     values:
                       - ${NODE}
       containers:
-        - name: knservice-container
+        - name: interfering-container
           image: registry.k8s.io/pause:3.10
           imagePullPolicy: Never
+      terminationGracePeriodSeconds: 0

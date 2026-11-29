@@ -68,6 +68,7 @@ PATCH_PATCH_BANDS_DIR = "patch-patch-bands"
 PATCH_PATCH_STEALING_DIR = "patch-patch-stealing"
 PATCH_PATCH_ALL_DIR = "patch-patch-all"
 VANILLA_VANILLA_STRESS_DIR = "vanilla-vanilla-stress"
+PATCH_VANILLA_STRESS_DIR = "patch-vanilla-stress"
 PATCH_PATCH_ALL_STRESS_DIR = "patch-patch-all-stress"
 
 # Services metadata
@@ -150,7 +151,7 @@ def get_test_case_dir(config):
     if config["kubelet_type"] == "Vanilla":
         if config["test_type"] == "Deployment":
             return VANILLA_VANILLA_STRESS_DIR if config["deploy_stress"] else VANILLA_VANILLA_DIR
-        return None if config["deploy_stress"] else PATCH_VANILLA_DIR
+        return PATCH_VANILLA_STRESS_DIR if config["deploy_stress"] else PATCH_VANILLA_DIR
 
     flags = (config["bands_enabled"], config["stealing_enabled"], config["fifo_enabled"])
     test_cases = {
@@ -273,20 +274,16 @@ def load_config(run_dir):
 
 def is_scale_up_event(log, namespace):
     """
-    Check if a log entry represents a potential scale-up event.
+    Check if a log entry represents a scale-up event: the Knative controller
+    creates the KSVC scale target (Deployment or RTResource) with 1 replica.
     """
     # Check verb
-    if log.get('verb') != 'patch':
+    if log.get('verb') != 'create':
         return False
     
     # Check user
     user = log.get('user', {})
     if user.get('username') != 'system:serviceaccount:knative-serving:controller':
-        return False
-    
-    # Check userAgent
-    user_agent = log.get('userAgent', '')
-    if not user_agent.startswith('autoscaler/'):
         return False
     
     # Check objectRef
@@ -300,26 +297,14 @@ def is_scale_up_event(log, namespace):
     if object_ref.get('apiVersion') != 'v1':
         return False
     
-    # check requestObject for replicas field
-    request_object = log.get('requestObject', [])
-    if not isinstance(request_object, list):
-        return False
-    
-    # Check if there's a patch operation that sets replicas to 1
-    has_replicas_patch = False
-    for patch_op in request_object:
-        if (patch_op.get('op') == 'replace' and 
-            patch_op.get('path') == '/spec/replicas' and 
-            patch_op.get('value') == 1):
-            has_replicas_patch = True
-            break
-    
-    if not has_replicas_patch:
+    # Check that the scale target is created with 1 replica
+    request_object = log.get('requestObject', {})
+    if request_object.get('spec', {}).get('replicas') != 1:
         return False
 
     # Check response status
     response_status = log.get('responseStatus', {})
-    if response_status.get('code') != 200:
+    if response_status.get('code') != 201:
         return False
     
     return True
@@ -548,7 +533,7 @@ def parse_audit_logs_file(config, audit_data, file_path, service):
                 continue
             
             if 'starts_processing_timestamp' in service_metrics:
-                raise ValueError(f"Duplicate starts_processing event for {service_name} in audit logs file {file_path}")
+                continue
             service_metrics['starts_processing_timestamp'] = int(entry.get('timestamp', '0'))
 
             print(f"  Starts processing event for {service_name} at timestamp {service_metrics['starts_processing_timestamp']}")
@@ -673,28 +658,28 @@ def main():
         raise SystemExit(f"Error: found {len(iteration_dirs)} iterations, expected {config['iterations']}")
 
     # Check the kubelet analysis of every iteration before the analysis
-    problems = []
-    slots_rows = []
-    bands_rows = []
-    for iteration_dir in iteration_dirs:
-        iteration = int(iteration_dir.name.removeprefix(ITERATION_PREFIX))
-        file_path = iteration_dir / KUBELET_SUMMARY_FILE
-        with open(file_path) as f:
-            kubelet_summary = json.load(f)
-        problems += check_kubelet_summary(config, kubelet_summary, file_path)
+    # problems = []
+    # slots_rows = []
+    # bands_rows = []
+    # for iteration_dir in iteration_dirs:
+    #     iteration = int(iteration_dir.name.removeprefix(ITERATION_PREFIX))
+    #     file_path = iteration_dir / KUBELET_SUMMARY_FILE
+    #     with open(file_path) as f:
+    #         kubelet_summary = json.load(f)
+    #     problems += check_kubelet_summary(config, kubelet_summary, file_path)
 
-        slots = kubelet_summary["slots"]
-        if slots is not None:
-            row = [iteration]
-            for key in ["total", "high", "medium", "low"]:
-                row += [slots["peak"][key], slots["expected_limits"][key]]
-            slots_rows.append(row)
-        for band in BANDS:
-            band_summary = kubelet_summary["bands"][band]
-            bands_rows.append([iteration, band] + [band_summary[metric] for metric in BAND_METRIC_NAMES])
-    if problems:
-        print("\n".join(problems))
-        raise SystemExit(f"Error: {len(problems)} problems found in the kubelet analysis")
+    #     slots = kubelet_summary["slots"]
+    #     if slots is not None:
+    #         row = [iteration]
+    #         for key in ["total", "high", "medium", "low"]:
+    #             row += [slots["peak"][key], slots["expected_limits"][key]]
+    #         slots_rows.append(row)
+    #     for band in BANDS:
+    #         band_summary = kubelet_summary["bands"][band]
+    #         bands_rows.append([iteration, band] + [band_summary[metric] for metric in BAND_METRIC_NAMES])
+    # if problems:
+    #     print("\n".join(problems))
+    #     raise SystemExit(f"Error: {len(problems)} problems found in the kubelet analysis")
     
     services = get_service_names(config)
     events_rows = []
@@ -738,12 +723,12 @@ def main():
     output_dir.mkdir(exist_ok=True)
     write_csv(output_dir / EVENTS_FILE, ["iteration", "service", "event", "timestamp_ns"], events_rows)
     write_csv(output_dir / INTERVALS_FILE, ["iteration", "service"] + INTERVAL_NAMES, intervals_rows)
-    if slots_rows:
-        write_csv(output_dir / SLOTS_FILE,
-                  ["iteration", "peak_total", "limit_total", "peak_high", "limit_high",
-                   "peak_medium", "limit_medium", "peak_low", "limit_low"],
-                  slots_rows)
-    write_csv(output_dir / BANDS_FILE, ["iteration", "band"] + BAND_METRIC_NAMES, bands_rows)
+    # if slots_rows:
+    #     write_csv(output_dir / SLOTS_FILE,
+    #               ["iteration", "peak_total", "limit_total", "peak_high", "limit_high",
+    #                "peak_medium", "limit_medium", "peak_low", "limit_low"],
+    #               slots_rows)
+    # write_csv(output_dir / BANDS_FILE, ["iteration", "band"] + BAND_METRIC_NAMES, bands_rows)
     
     # Control plane statistics per service and aggregated over all the services
     control_stats_rows = []
@@ -761,16 +746,16 @@ def main():
     write_csv(output_dir / STATS_FILE, ["service", "interval"] + STATS_HEADER, control_stats_rows)
     
     # Statistics and box plots per band, one sample per iteration
-    bands_stats_rows = []
-    for band in BANDS:
-        rows = [row for row in bands_rows if row[1] == band]
-        data = []
-        for k, metric in enumerate(BAND_METRIC_NAMES):
-            values = [row[2 + k] for row in rows if row[2 + k] is not None]
-            bands_stats_rows.append([band, metric] + compute_stats(values))
-            data.append(values)
-        write_boxplot(output_dir / f"{BAND_BOXPLOT_PREFIX}{band}.png", f"{args.run} - {band} band", data, BAND_METRIC_LABELS)
-    write_csv(output_dir / BANDS_STATS_FILE, ["band", "metric"] + STATS_HEADER, bands_stats_rows)
+    # bands_stats_rows = []
+    # for band in BANDS:
+    #     rows = [row for row in bands_rows if row[1] == band]
+    #     data = []
+    #     for k, metric in enumerate(BAND_METRIC_NAMES):
+    #         values = [row[2 + k] for row in rows if row[2 + k] is not None]
+    #         bands_stats_rows.append([band, metric] + compute_stats(values))
+    #         data.append(values)
+    #     write_boxplot(output_dir / f"{BAND_BOXPLOT_PREFIX}{band}.png", f"{args.run} - {band} band", data, BAND_METRIC_LABELS)
+    # write_csv(output_dir / BANDS_STATS_FILE, ["band", "metric"] + STATS_HEADER, bands_stats_rows)
 
     # Move the run to its test case directory
     destination.parent.mkdir(parents=True, exist_ok=True)

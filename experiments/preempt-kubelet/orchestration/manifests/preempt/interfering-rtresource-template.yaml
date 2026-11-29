@@ -1,15 +1,21 @@
-apiVersion: serving.knative.dev/v1
-kind: Service
+apiVersion: rtgroup.critical.com/v1
+kind: RTResource
 metadata:
   name: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
   namespace: ${NAMESPACE}
 spec:
+  namespace: ${NAMESPACE}
+  replicas: 1
+  selector:
+    matchLabels:
+      app: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
+  criticality: ${CRITICALITY_LEVEL}
   template:
     metadata:
-      annotations:
-        autoscaling.knative.dev/minScale: "0"
-        autoscaling.knative.dev/maxScale: "1"
-        autoscaling.knative.dev/application-criticality-level: "${CRITICALITY_LEVEL}"
+      name: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}-pod
+      namespace: ${NAMESPACE}
+      labels:
+        app: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
     spec:
       affinity:
         nodeAffinity:
@@ -21,6 +27,7 @@ spec:
                     values:
                       - ${NODE}
       containers:
-        - name: knservice-container
+        - name: interfering-container
           image: registry.k8s.io/pause:3.10
           imagePullPolicy: Never
+      terminationGracePeriodSeconds: 0
