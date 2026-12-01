@@ -69,6 +69,9 @@ PATCH_PATCH_STEALING_DIR = "patch-patch-stealing"
 PATCH_PATCH_ALL_DIR = "patch-patch-all"
 VANILLA_VANILLA_STRESS_DIR = "vanilla-vanilla-stress"
 PATCH_VANILLA_STRESS_DIR = "patch-vanilla-stress"
+PATCH_PATCH_FIFO_STRESS_DIR = "patch-patch-fifo-stress"
+PATCH_PATCH_BANDS_STRESS_DIR = "patch-patch-bands-stress"
+PATCH_PATCH_STEALING_STRESS_DIR = "patch-patch-stealing-stress"
 PATCH_PATCH_ALL_STRESS_DIR = "patch-patch-all-stress"
 
 # Services metadata
@@ -90,13 +93,11 @@ SLOTS_FILE = "slots.csv"
 BANDS_FILE = "bands.csv"
 BANDS_STATS_FILE = "bands-stats.csv"
 
-
 # Intervals and control plane statistics
 INTERVAL_NAMES = ["scale_up_to_pod_created_ms", "scale_up_to_container_started_ms"]
 BOXPLOT_PREFIX = "boxplot-"
 INTERVAL_LABELS = ["scale-up → pod created", "scale-up → container started"]
 AGGREGATED_SERVICE_NAME = "all"
-
 
 # Kubelet bands metrics
 BANDS = ["high", "medium", "low"]
@@ -161,9 +162,16 @@ def get_test_case_dir(config):
         (True, True, True): PATCH_PATCH_ALL_DIR,
     }
     test_case = test_cases.get(flags)
-    if config["deploy_stress"]:
-        return PATCH_PATCH_ALL_STRESS_DIR if test_case == PATCH_PATCH_ALL_DIR else None
-    return test_case
+    if not config["deploy_stress"]:
+        return test_case
+    
+    stress_test_cases = {
+        PATCH_PATCH_FIFO_DIR: PATCH_PATCH_FIFO_STRESS_DIR,
+        PATCH_PATCH_BANDS_DIR: PATCH_PATCH_BANDS_STRESS_DIR,
+        PATCH_PATCH_STEALING_DIR: PATCH_PATCH_STEALING_STRESS_DIR,
+        PATCH_PATCH_ALL_DIR: PATCH_PATCH_ALL_STRESS_DIR,
+    }
+    return stress_test_cases.get(test_case)
 
 
 def compute_stats(values):
@@ -771,5 +779,7 @@ def main():
 # --------------------------------------------------------------------------
 # Entry Point
 # --------------------------------------------------------------------------
+
+
 if __name__ == "__main__":
     main()

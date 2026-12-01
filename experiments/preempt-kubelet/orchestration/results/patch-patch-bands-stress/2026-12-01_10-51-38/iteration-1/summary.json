@@ -1,0 +1,65 @@
+{
+  "run_id": "kubelet-logs",
+  "mode": "bands enabled",
+  "pods": {
+    "total": 80,
+    "knservice": 10,
+    "interfering": 70
+  },
+  "missing_pods": [],
+  "parameters": {
+    "thresholds": {
+      "high_max_level": 10,
+      "medium_max_level": 30
+    },
+    "max_concurrent_pod_creations": 8,
+    "guaranteed": {
+      "high": 4,
+      "medium": 2,
+      "low": 2
+    },
+    "stealing": false
+  },
+  "slots": {
+    "expected_limits": {
+      "total": 8,
+      "high": 4,
+      "medium": 2,
+      "low": 2
+    },
+    "peak": {
+      "total": 8,
+      "high": 4,
+      "medium": 2,
+      "low": 2
+    },
+    "violations": []
+  },
+  "bands": {
+    "high": {
+      "pods": 10,
+      "avg_wait_ms": 941.366,
+      "max_wait_ms": 3526.89,
+      "avg_creation_ms": 2454.458,
+      "avg_total_ms": 3394.566
+    },
+    "medium": {
+      "pods": 35,
+      "avg_wait_ms": 13206.485,
+      "max_wait_ms": 27360.33,
+      "avg_creation_ms": 1764.18,
+      "avg_total_ms": 14970.449
+    },
+    "low": {
+      "pods": 35,
+      "avg_wait_ms": 13577.168,
+      "max_wait_ms": 28068.122,
+      "avg_creation_ms": 1797.079,
+      "avg_total_ms": 15373.84
+    }
+  },
+  "order": {
+    "inversions_within_band": [],
+    "dequeued_with_more_critical_waiting": 36
+  }
+}
