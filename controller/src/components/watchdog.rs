@@ -96,6 +96,7 @@ pub extern "C" fn watchdog(thread_data: *mut c_void) -> *mut c_void {
                 eprintln!("Watchdog - An error occurred while retrieving a message from the queue!");
                 continue;
             }
+            criticality = 94 - criticality;
             let actual_data = &msg[..result as usize];
             let rtresource_data = match QueueMessage::from_bytes(actual_data) {
                 Ok(data) => {

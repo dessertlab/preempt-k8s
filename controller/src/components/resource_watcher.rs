@@ -69,7 +69,7 @@ pub extern "C" fn crd_watcher(thread_data: *mut c_void) -> *mut c_void {
 		Each time an event is captured, we send a message to the
 		event priority queue with name, UID and namespace of
 		the involved RTResource. The message priority is set equal
-		to the criticality level of the resource.
+		to the priority (94 - criticality) of the resource.
 		If the event is an addition or a modification, we only
 		filter for spec modifications.
 		*/
@@ -111,7 +111,7 @@ pub extern "C" fn crd_watcher(thread_data: *mut c_void) -> *mut c_void {
 									queue_des,
 									c_msg.as_ptr() as *const i8,
 									c_msg.len(),
-									object.spec.criticality
+									94 - object.spec.criticality
 								);
 								if result == -1 {
 									eprintln!("CRD Watcher - An error occurred while sending a message to the queue!");
@@ -144,7 +144,7 @@ pub extern "C" fn crd_watcher(thread_data: *mut c_void) -> *mut c_void {
 								queue_des,
 								c_msg.as_ptr() as *const i8,
 								c_msg.len(),
-								object.spec.criticality
+								94 - object.spec.criticality
 							);
 							if result == -1 {
 								eprintln!("CRD Watcher - An error occurred while sending a message to the queue!");

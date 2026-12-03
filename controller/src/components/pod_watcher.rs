@@ -68,7 +68,7 @@ pub extern "C" fn pod_watcher(thread_data: *mut c_void) -> *mut c_void {
 		Now we can start the event watcher for RTResources related Pods.
 		Each time an event is captured, we send a message to the
 		event priority queue with name, UID and namespace of the related
-        RTResource. The message priority is set equal to the criticality
+        RTResource. The message priority is set equal to the priority (94 - criticality)
 		level of the resource.
         Note: we use the Pods label "criticality" to filter RTResource related Pods
         and retrieve the application criticality level.
@@ -110,7 +110,7 @@ pub extern "C" fn pod_watcher(thread_data: *mut c_void) -> *mut c_void {
                                         queue_des,
                                         c_msg.as_ptr() as *const i8,
                                         c_msg.len(),
-                                        criticality
+                                        94 - criticality
                                     );
                                     if result == -1 {
                                         eprintln!("Pod Watcher - An error occurred while sending a message to the queue!");
