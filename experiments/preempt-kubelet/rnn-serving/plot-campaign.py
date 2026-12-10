@@ -4,7 +4,7 @@
 Plots the summary box plots of an orchestration experimental campaign.
 
 For each scenario the run is selected from ./results/<scenario>/ by its position [-e],
-counting from 1 in chronological order, and its analysis/events.csv is read. Only the critical
+counting from 1 in chronological order (the latest one if the scenario has fewer runs), and its analysis/events.csv is read. Only the critical
 Knative services whose criticality level falls in [1, 10] are considered.
 
 For each iteration and service the following intervals are computed from the events timestamps:
@@ -14,11 +14,8 @@ For each iteration and service the following intervals are computed from the eve
   scale_up -> first_response          - end-to-end service latency
 
 Output files in ./results/analysis-plots/<index>, where <index> is the run position [-e]:
-  comparison.pdf          - vanilla-vanilla, patch-vanilla, patch-patch-all
-  ablation.pdf            - vanilla-vanilla, patch-vanilla, patch-patch-fifo, patch-patch-bands, patch-patch-stealing
+  comparison.pdf          - vanilla-vanilla, patch-vanilla, patch-patch-bands-fifo
   stress-comparison.pdf   - stress counterpart of comparison.pdf
-  stress-ablation.pdf     - stress counterpart of ablation.pdf
-A plot is skipped if any of its scenarios has no run at the requested position.
 """
 
 
@@ -44,21 +41,15 @@ RESULTS_BASE_DIR = Path("./results")
 ANALYSIS_DIR = "analysis"
 OUTPUT_BASE_DIR = RESULTS_BASE_DIR / "analysis-plots"
 COMPARISON_FILE = "comparison.pdf"
-ABLATION_FILE = "ablation.pdf"
 STRESS_COMPARISON_FILE = "stress-comparison.pdf"
-STRESS_ABLATION_FILE = "stress-ablation.pdf"
 VANILLA_VANILLA_DIR = "vanilla-vanilla"
 PATCH_VANILLA_DIR = "patch-vanilla"
-PATCH_PATCH_FIFO_DIR = "patch-patch-fifo"
-PATCH_PATCH_BANDS_DIR = "patch-patch-bands"
-PATCH_PATCH_STEALING_DIR = "patch-patch-stealing"
-PATCH_PATCH_ALL_DIR = "patch-patch-all"
+PATCH_PATCH_BANDS_FIFO_DIR = "patch-patch-bands-fifo"
+# PATCH_PATCH_ALL_DIR = "patch-patch-all"
 VANILLA_VANILLA_STRESS_DIR = "vanilla-vanilla-stress"
 PATCH_VANILLA_STRESS_DIR = "patch-vanilla-stress"
-PATCH_PATCH_FIFO_STRESS_DIR = "patch-patch-fifo-stress"
-PATCH_PATCH_BANDS_STRESS_DIR = "patch-patch-bands-stress"
-PATCH_PATCH_STEALING_STRESS_DIR = "patch-patch-stealing-stress"
-PATCH_PATCH_ALL_STRESS_DIR = "patch-patch-all-stress"
+PATCH_PATCH_BANDS_FIFO_STRESS_DIR = "patch-patch-bands-fifo-stress"
+# PATCH_PATCH_ALL_STRESS_DIR = "patch-patch-all-stress"
 EVENTS_FILE = "events.csv"
 
 # Services metadata: <base>-<level>-<num>
@@ -73,23 +64,16 @@ INTERVAL_NAMES = ["scale_up_to_pod_created_ms", "pod_created_to_container_starte
 INTERVAL_EVENTS = [("scale_up", "pod_created"), ("pod_created", "container_started"), ("scale_up", "container_started"), ("scale_up", "first_response")]
 Y_LABEL = "Time (s)"
 LEGEND = ["Control Plane\nContribution", "Kubelet\nContribution", "Container\nFull Creation", "End-to-End\nLatency"]
-X_COMPARISON_ADDITIONAL_LABELS = ["Vanilla K8s", "Preempt-FaaS + Vanilla Kubelet", "Preempt-FaaS + Preemptive Kubelet"]
-X_ABLATION_ADDITIONAL_LABELS = ["Vanilla K8s", "Preempt-FaaS + Vanilla Kubelet", "Preempt-FaaS + Preemptive Kubelet (FIFO-only)", "Preempt-FaaS + Preemptive Kubelet (Bands-only)", "Preempt-FaaS + Preemptive Kubelet (Stealing Bands-only)"]
+X_COMPARISON_ADDITIONAL_LABELS = ["Vanilla K8s", "Preempt-FaaS + Vanilla Kubelet", "Preempt-FaaS + Buzzlet"]
 
 # Plots: output file, scenarios and their labels
 PLOTS = [
     (COMPARISON_FILE,
-     [VANILLA_VANILLA_DIR, PATCH_VANILLA_DIR, PATCH_PATCH_ALL_DIR],
+     [VANILLA_VANILLA_DIR, PATCH_VANILLA_DIR, PATCH_PATCH_BANDS_FIFO_DIR],
      X_COMPARISON_ADDITIONAL_LABELS),
-    (ABLATION_FILE,
-     [VANILLA_VANILLA_DIR, PATCH_VANILLA_DIR, PATCH_PATCH_FIFO_DIR, PATCH_PATCH_BANDS_DIR, PATCH_PATCH_STEALING_DIR],
-     X_ABLATION_ADDITIONAL_LABELS),
     (STRESS_COMPARISON_FILE,
-     [VANILLA_VANILLA_STRESS_DIR, PATCH_VANILLA_STRESS_DIR, PATCH_PATCH_ALL_STRESS_DIR],
+     [VANILLA_VANILLA_STRESS_DIR, PATCH_VANILLA_STRESS_DIR, PATCH_PATCH_BANDS_FIFO_STRESS_DIR],
      X_COMPARISON_ADDITIONAL_LABELS),
-    (STRESS_ABLATION_FILE,
-     [VANILLA_VANILLA_STRESS_DIR, PATCH_VANILLA_STRESS_DIR, PATCH_PATCH_FIFO_STRESS_DIR, PATCH_PATCH_BANDS_STRESS_DIR, PATCH_PATCH_STEALING_STRESS_DIR],
-     X_ABLATION_ADDITIONAL_LABELS),
 ]
 
 # Style
@@ -124,14 +108,17 @@ def parse_args():
 
 def get_run_dir(scenario, number):
     """
-    Run directory at the given position (from 1, chronological order) of a scenario, None if missing
+    Run directory at the given position (from 1, chronological order) of a scenario,
+    the latest one if the scenario has fewer runs, None if it has no runs
     """
     scenario_dir = RESULTS_BASE_DIR / scenario
     if not scenario_dir.is_dir():
         return None
     runs = sorted(d for d in scenario_dir.iterdir() if d.is_dir())
-    if number < 1 or number > len(runs):
+    if not runs or number < 1:
         return None
+    if number > len(runs):
+        return runs[-1]
     return runs[number - 1]
 
 
@@ -260,7 +247,7 @@ def main():
             data.append(load_intervals(events_path))
 
         if missing:
-            print(f"Skipping {file_name}: no run {args.run} with {EVENTS_FILE} for {', '.join(missing)}")
+            print(f"Skipping {file_name}: no run with {EVENTS_FILE} for {', '.join(missing)}")
             print("")
             continue
 

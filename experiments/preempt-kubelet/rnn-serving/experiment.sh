@@ -46,6 +46,7 @@ REQUEST_TIMEOUT=60
 KOURIER_NAMESPACE="kourier-system"
 KOURIER_SERVICE="kourier-internal"
 KOURIER_IP=""
+SERVICE_PROCESS_PATTERN="[/]app/server.py"
 
 # Parse command line flags
 while getopts ":e:n:s:i:o:r:c:l:q:p:h" opt; do
@@ -386,7 +387,7 @@ if [[ "$KUBELET_TYPE" == "Vanilla" ]]; then
 else
     KUBELET_DIR="preemptive"
 fi
-RESULTS_DIR="/experiments/kubelet/$CONTROLLER_DIR/$KUBELET_DIR/${EXPERIMENT_NAME}"
+RESULTS_DIR="/experiments/kubelet/rnn-serving/$CONTROLLER_DIR/$KUBELET_DIR/${EXPERIMENT_NAME}"
 if [ "$OFFSET" -gt 0 ]; then
     if ! kubectl exec "$QUERY_POD_NAME" -n "$NAMESPACE" -- test -f "$RESULTS_DIR/config.json"; then
         echo "Error: Experiment '$EXPERIMENT_NAME' not found in '$RESULTS_DIR' (missing config.json)" >&2
@@ -569,11 +570,11 @@ for i in $(seq "$BASE_ITERATION" "$ITERATIONS"); do
     kubectl delete "${DELETE_ARGS[@]}" --ignore-not-found --wait=false &>/dev/null
     DEADLINE=$((SECONDS + CLEANUP_TIMEOUT))
     while true; do
-        kubectl delete pod -n "$NAMESPACE" -l "$KSVC_SELECTOR" \
-            --grace-period=0 --force --ignore-not-found >/dev/null 2>&1 || true
+        ssh -o BatchMode=yes root@"$NODE_IP" "pkill -9 -f '$SERVICE_PROCESS_PATTERN'" &>/dev/null || true
         REMAINING_RESOURCES=$({ kubectl get "${DELETE_ARGS[@]}" --ignore-not-found --no-headers 2>/dev/null || true; } | awk 'NF' | wc -l)
         REMAINING_PODS=$({ kubectl get pods -n "$NAMESPACE" --no-headers 2>/dev/null || true; } | wc -l)
-        if [ "$REMAINING_RESOURCES" -eq 0 ] && [ "$REMAINING_PODS" -eq 1 ]; then
+        REMAINING_PROCESSES=$(ssh -o BatchMode=yes root@"$NODE_IP" "pgrep -fc '$SERVICE_PROCESS_PATTERN'" 2>/dev/null || true)
+        if [ "$REMAINING_RESOURCES" -eq 0 ] && [ "$REMAINING_PODS" -eq 1 ] && [ "${REMAINING_PROCESSES:-1}" -eq 0 ]; then
             break
         fi
         if [ "$SECONDS" -ge "$DEADLINE" ]; then

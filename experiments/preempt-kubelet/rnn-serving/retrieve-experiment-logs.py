@@ -68,12 +68,14 @@ PATCH_VANILLA_DIR = "patch-vanilla"
 PATCH_PATCH_FIFO_DIR = "patch-patch-fifo"
 PATCH_PATCH_BANDS_DIR = "patch-patch-bands"
 PATCH_PATCH_STEALING_DIR = "patch-patch-stealing"
+PATCH_PATCH_BANDS_FIFO_DIR = "patch-patch-bands-fifo"
 PATCH_PATCH_ALL_DIR = "patch-patch-all"
 VANILLA_VANILLA_STRESS_DIR = "vanilla-vanilla-stress"
 PATCH_VANILLA_STRESS_DIR = "patch-vanilla-stress"
 PATCH_PATCH_FIFO_STRESS_DIR = "patch-patch-fifo-stress"
 PATCH_PATCH_BANDS_STRESS_DIR = "patch-patch-bands-stress"
 PATCH_PATCH_STEALING_STRESS_DIR = "patch-patch-stealing-stress"
+PATCH_PATCH_BANDS_FIFO_STRESS_DIR = "patch-patch-bands-fifo-stress"
 PATCH_PATCH_ALL_STRESS_DIR = "patch-patch-all-stress"
 
 # Services metadata
@@ -164,6 +166,7 @@ def get_test_case_dir(config):
         (False, False, True): PATCH_PATCH_FIFO_DIR,
         (True, False, False): PATCH_PATCH_BANDS_DIR,
         (True, True, False): PATCH_PATCH_STEALING_DIR,
+        (True, False, True): PATCH_PATCH_BANDS_FIFO_DIR,
         (True, True, True): PATCH_PATCH_ALL_DIR,
     }
     test_case = test_cases.get(flags)
@@ -174,6 +177,7 @@ def get_test_case_dir(config):
         PATCH_PATCH_FIFO_DIR: PATCH_PATCH_FIFO_STRESS_DIR,
         PATCH_PATCH_BANDS_DIR: PATCH_PATCH_BANDS_STRESS_DIR,
         PATCH_PATCH_STEALING_DIR: PATCH_PATCH_STEALING_STRESS_DIR,
+        PATCH_PATCH_BANDS_FIFO_DIR: PATCH_PATCH_BANDS_FIFO_STRESS_DIR,
         PATCH_PATCH_ALL_DIR: PATCH_PATCH_ALL_STRESS_DIR,
     }
     return stress_test_cases.get(test_case)
