@@ -1,0 +1,41 @@
+{
+  "run_id": "kubelet-logs",
+  "mode": "bands disabled",
+  "pods": {
+    "total": 80,
+    "knservice": 10,
+    "interfering": 70
+  },
+  "missing_pods": [],
+  "parameters": {
+    "thresholds": {
+      "high_max_level": 10,
+      "medium_max_level": 30
+    }
+  },
+  "slots": null,
+  "bands": {
+    "high": {
+      "pods": 10,
+      "avg_wait_ms": 0.34,
+      "max_wait_ms": 1.501,
+      "avg_creation_ms": 7988.945,
+      "avg_total_ms": 7992.718
+    },
+    "medium": {
+      "pods": 35,
+      "avg_wait_ms": 0.829,
+      "max_wait_ms": 9.674,
+      "avg_creation_ms": 6357.142,
+      "avg_total_ms": 6361.147
+    },
+    "low": {
+      "pods": 35,
+      "avg_wait_ms": 0.248,
+      "max_wait_ms": 2.247,
+      "avg_creation_ms": 6113.186,
+      "avg_total_ms": 6115.079
+    }
+  },
+  "order": null
+}

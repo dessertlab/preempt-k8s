@@ -1,0 +1,16 @@
+scenario,run,label,interval,count,median_ms,q1_ms,q3_ms,iqr_ms,whisker_low_ms,whisker_high_ms,outliers,mean_ms,min_ms,max_ms
+vanilla-vanilla,2026-12-02_16-01-26,Vanilla K8s,scale_up_to_pod_created_ms,300,6094.343,1854.827,10655.392,8800.565,12.271,13563.619,0,6291.433,12.271,13563.619
+vanilla-vanilla,2026-12-02_16-01-26,Vanilla K8s,pod_created_to_container_started_ms,300,1811.4,1509.852,2069.948,560.096,911.133,2763.058,3,1811.138,911.133,3958.434
+vanilla-vanilla,2026-12-02_16-01-26,Vanilla K8s,scale_up_to_container_started_ms,300,7765.242,3455.79,12703.209,9247.419,1497.198,15498.948,0,8102.571,1497.198,15498.948
+patch-vanilla,2026-12-02_18-47-11,Preempt-FaaS + Vanilla Kubelet,scale_up_to_pod_created_ms,300,83.785,57.028,167.664,110.636,35.043,326.535,11,121.663,35.043,477.03
+patch-vanilla,2026-12-02_18-47-11,Preempt-FaaS + Vanilla Kubelet,pod_created_to_container_started_ms,300,9363.525,8711.838,9880.45,1168.612,6970.855,11514.412,40,8950.034,3009.589,11890.932
+patch-vanilla,2026-12-02_18-47-11,Preempt-FaaS + Vanilla Kubelet,scale_up_to_container_started_ms,300,9475.458,8803.59,10061.892,1258.302,6939.613,11828.579,37,9071.697,3157.108,11954.762
+patch-patch-bands-fifo,2026-12-10_14-46-26,Preempt-FaaS + Buzzlet,scale_up_to_pod_created_ms,300,71.906,50.982,156.104,105.122,33.781,283.82,13,111.193,33.781,494.095
+patch-patch-bands-fifo,2026-12-10_14-46-26,Preempt-FaaS + Buzzlet,pod_created_to_container_started_ms,300,2281.027,1916.488,2609.018,692.531,1201.574,3568.43,8,2320.698,1201.574,4798.979
+patch-patch-bands-fifo,2026-12-10_14-46-26,Preempt-FaaS + Buzzlet,scale_up_to_container_started_ms,300,2400.603,2061.53,2746.255,684.724,1251.544,3677.098,8,2431.891,1251.544,4851.593
+patch-patch-fifo,2026-12-02_23-03-12,Preempt-FaaS + Buzzlet (FIFO-only),scale_up_to_pod_created_ms,300,81.472,56.069,145.735,89.666,33.863,271.945,18,115.916,33.863,447.454
+patch-patch-fifo,2026-12-02_23-03-12,Preempt-FaaS + Buzzlet (FIFO-only),pod_created_to_container_started_ms,300,9331.312,8622.611,9743.964,1121.353,6959.072,11311.987,42,8822.422,2101.015,11311.987
+patch-patch-fifo,2026-12-02_23-03-12,Preempt-FaaS + Buzzlet (FIFO-only),scale_up_to_container_started_ms,300,9420.646,8682.384,9874.754,1192.37,6971.55,11492.833,39,8938.338,2165.91,11492.833
+patch-patch-bands,2026-12-03_00-54-28,Preempt-FaaS + Buzzlet (Bands-only),scale_up_to_pod_created_ms,300,71.899,49.886,156.857,106.971,28.665,308.362,12,112.873,28.665,429.148
+patch-patch-bands,2026-12-03_00-54-28,Preempt-FaaS + Buzzlet (Bands-only),pod_created_to_container_started_ms,300,2298.272,1918.232,2730.344,812.112,1273.802,3889.521,5,2371.05,1273.802,5164.709
+patch-patch-bands,2026-12-03_00-54-28,Preempt-FaaS + Buzzlet (Bands-only),scale_up_to_container_started_ms,300,2444.817,2058.123,2851.586,793.463,1402.44,3928.799,5,2483.923,1402.44,5214.256

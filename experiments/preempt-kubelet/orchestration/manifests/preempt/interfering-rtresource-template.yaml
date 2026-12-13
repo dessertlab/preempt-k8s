@@ -1,0 +1,33 @@
+apiVersion: rtgroup.critical.com/v1
+kind: RTResource
+metadata:
+  name: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
+  namespace: ${NAMESPACE}
+spec:
+  namespace: ${NAMESPACE}
+  replicas: 1
+  selector:
+    matchLabels:
+      app: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
+  criticality: ${CRITICALITY_LEVEL}
+  template:
+    metadata:
+      name: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}-pod
+      namespace: ${NAMESPACE}
+      labels:
+        app: interfering-rtresource-${CRITICALITY_LEVEL}-${RT_NUM}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - ${NODE}
+      containers:
+        - name: interfering-container
+          image: registry.k8s.io/pause:3.10
+          imagePullPolicy: Never
+      terminationGracePeriodSeconds: 0

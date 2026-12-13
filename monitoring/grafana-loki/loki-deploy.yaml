@@ -4,8 +4,12 @@ loki:
     replication_factor: 1
     path_prefix: /var/loki
   server:
-    grpc_server_max_recv_msg_size: 33554432
-    grpc_server_max_send_msg_size: 33554432
+    grpc_server_max_recv_msg_size: 104857600
+    grpc_server_max_send_msg_size: 104857600
+  structuredConfig:
+    frontend_worker:
+      grpc_client_config:
+        max_send_msg_size: 104857600
   schemaConfig:
     configs:
       - from: "2024-04-01"
@@ -28,6 +32,7 @@ loki:
     retention_period: 168h  # 7 giorni
     ingestion_rate_mb: 16
     ingestion_burst_size_mb: 32
+    max_entries_limit_per_query: 1000000
     otlp_config:
       resource_attributes:
         attributes_config:
@@ -59,10 +64,10 @@ singleBinary:
   resources:
     requests:
       cpu: 100m
-      memory: 256Mi
+      memory: 1Gi
     limits:
       cpu: 500m
-      memory: 512Mi
+      memory: 2Gi
 
 gateway:
   enabled: false

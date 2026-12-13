@@ -1,0 +1,13 @@
+scenario,run,label,interval,count,median_ms,q1_ms,q3_ms,iqr_ms,whisker_low_ms,whisker_high_ms,outliers,mean_ms,min_ms,max_ms
+vanilla-vanilla,2026-12-09_21-51-02,Vanilla K8s,scale_up_to_pod_created_ms,300,8633.776,4035.604,12700.978,8665.374,14.575,13769.208,0,8025.402,14.575,13769.208
+vanilla-vanilla,2026-12-09_21-51-02,Vanilla K8s,pod_created_to_container_started_ms,300,4141.285,2555.682,6198.682,3643.0,1485.236,11291.061,2,4646.367,1485.236,11874.673
+vanilla-vanilla,2026-12-09_21-51-02,Vanilla K8s,scale_up_to_container_started_ms,300,14811.42,6660.092,18643.144,11983.051,2037.95,20928.653,0,12671.77,2037.95,20928.653
+vanilla-vanilla,2026-12-09_21-51-02,Vanilla K8s,scale_up_to_first_response_ms,300,24374.447,21408.061,25947.807,4539.747,15078.367,32641.684,14,24283.462,15078.367,34272.745
+patch-vanilla,2026-12-09_23-18-20,Preempt-FaaS + Vanilla Kubelet,scale_up_to_pod_created_ms,300,75.376,56.166,126.04,69.875,34.063,222.881,30,109.949,34.063,444.365
+patch-vanilla,2026-12-09_23-18-20,Preempt-FaaS + Vanilla Kubelet,pod_created_to_container_started_ms,300,11506.722,10535.565,12292.714,1757.15,7987.82,14628.804,14,11389.361,5406.662,15918.145
+patch-vanilla,2026-12-09_23-18-20,Preempt-FaaS + Vanilla Kubelet,scale_up_to_container_started_ms,300,11605.38,10672.592,12361.83,1689.238,8456.937,14582.417,16,11499.31,5470.846,16008.707
+patch-vanilla,2026-12-09_23-18-20,Preempt-FaaS + Vanilla Kubelet,scale_up_to_first_response_ms,300,23546.799,22387.011,27014.109,4627.097,18649.45,31266.754,0,24470.625,18649.45,31266.754
+patch-patch-bands-fifo,2026-12-10_00-35-52,Preempt-FaaS + Buzzlet,scale_up_to_pod_created_ms,300,75.134,52.499,128.747,76.248,31.256,239.322,19,105.002,31.256,414.572
+patch-patch-bands-fifo,2026-12-10_00-35-52,Preempt-FaaS + Buzzlet,pod_created_to_container_started_ms,300,3576.606,2808.532,5397.822,2589.29,1901.697,8769.974,0,4128.282,1901.697,8769.974
+patch-patch-bands-fifo,2026-12-10_00-35-52,Preempt-FaaS + Buzzlet,scale_up_to_container_started_ms,300,3703.44,2976.648,5464.38,2487.732,2000.545,8824.866,0,4233.283,2000.545,8824.866
+patch-patch-bands-fifo,2026-12-10_00-35-52,Preempt-FaaS + Buzzlet,scale_up_to_first_response_ms,300,20788.981,19755.667,21830.346,2074.679,16655.613,24929.381,27,21065.505,15821.395,32510.562

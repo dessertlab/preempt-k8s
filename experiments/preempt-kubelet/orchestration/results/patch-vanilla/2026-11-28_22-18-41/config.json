@@ -1,0 +1,21 @@
+{
+  "experimentName": "2026-11-28_22-18-41",
+  "testType": "RTResource",
+  "kubeletType": "Vanilla",
+  "preemptive": null,
+  "namespace": "default",
+  "numberOfServices": 10,
+  "iterations": 30,
+  "numberOfInterferingResources": 70,
+  "deployStress": false,
+  "preemptK8sController": {
+    "namespace": "realtime",
+    "podName": "preempt-k8s-0"
+  },
+  "loki": {
+    "namespace": "observability",
+    "name": "loki"
+  },
+  "experimentNode": "dessertw2",
+  "kubeletLogsVerbosity": 4
+}

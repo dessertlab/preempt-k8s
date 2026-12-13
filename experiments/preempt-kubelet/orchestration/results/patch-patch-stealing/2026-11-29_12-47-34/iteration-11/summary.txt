@@ -1,0 +1,13 @@
+Run kubelet-logs: 80 pods, mode: bands enabled
+
+Peak used slots: total 8 (N=8), high 4, medium 3, low 2
+Expected limits (with stealing): total 8, high 8, medium 4, low 2
+Limit violations: 0
+
+band      pods      avg wait      max wait  avg creation   arrival->1st sync end
+high        10      197.9 ms     1077.0 ms     1401.2 ms               1598.9 ms
+medium      35     6078.3 ms    14743.6 ms      972.0 ms               7050.0 ms
+low         35     5872.3 ms    13731.1 ms      937.5 ms               6809.7 ms
+
+Order inversions within a band: 0
+Pods dequeued while a more critical pod was waiting: 34 (allowed by the guaranteed shares)

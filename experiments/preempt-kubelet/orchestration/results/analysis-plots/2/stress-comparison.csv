@@ -1,0 +1,10 @@
+scenario,run,label,interval,count,median_ms,q1_ms,q3_ms,iqr_ms,whisker_low_ms,whisker_high_ms,outliers,mean_ms,min_ms,max_ms
+vanilla-vanilla-stress,2026-12-02_17-40-04,Vanilla K8s,scale_up_to_pod_created_ms,300,5513.742,1233.267,9557.938,8324.671,11.722,12969.145,0,5640.422,11.722,12969.145
+vanilla-vanilla-stress,2026-12-02_17-40-04,Vanilla K8s,pod_created_to_container_started_ms,300,8903.454,7297.274,10539.669,3242.395,3418.884,13294.879,0,8866.434,3418.884,13294.879
+vanilla-vanilla-stress,2026-12-02_17-40-04,Vanilla K8s,scale_up_to_container_started_ms,300,16411.965,8686.858,19695.076,11008.218,3475.848,22123.472,0,14506.856,3475.848,22123.472
+patch-vanilla-stress,2026-12-02_19-52-59,Preempt-FaaS + Vanilla Kubelet,scale_up_to_pod_created_ms,300,123.152,88.627,175.102,86.475,39.145,300.718,17,143.276,39.145,581.624
+patch-vanilla-stress,2026-12-02_19-52-59,Preempt-FaaS + Vanilla Kubelet,pod_created_to_container_started_ms,300,18295.552,17464.373,19216.444,1752.071,15024.456,21672.534,37,17598.809,4987.542,22198.164
+patch-vanilla-stress,2026-12-02_19-52-59,Preempt-FaaS + Vanilla Kubelet,scale_up_to_container_started_ms,300,18399.548,17586.647,19347.558,1760.912,15005.407,21928.005,36,17742.086,5031.549,22372.995
+patch-patch-bands-fifo-stress,2026-12-10_16-48-04,Preempt-FaaS + Buzzlet,scale_up_to_pod_created_ms,300,112.649,80.601,181.667,101.066,34.549,324.465,12,139.918,34.549,514.065
+patch-patch-bands-fifo-stress,2026-12-10_16-48-04,Preempt-FaaS + Buzzlet,pod_created_to_container_started_ms,300,4137.354,3328.448,5335.842,2007.394,2234.033,7771.485,1,4406.843,2234.033,8644.138
+patch-patch-bands-fifo-stress,2026-12-10_16-48-04,Preempt-FaaS + Buzzlet,scale_up_to_container_started_ms,300,4256.22,3471.447,5426.646,1955.198,2328.536,7870.271,1,4546.761,2328.536,8704.386

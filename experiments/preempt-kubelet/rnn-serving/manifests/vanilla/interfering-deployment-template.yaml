@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
+  namespace: ${NAMESPACE}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
+  template:
+    metadata:
+      labels:
+        app: interfering-deployment-${CRITICALITY_LEVEL}-${DP_NUM}
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: In
+                    values:
+                      - ${NODE}
+      containers:
+        - name: interfering-container
+          image: registry.k8s.io/pause:3.10
+          imagePullPolicy: Never
+      terminationGracePeriodSeconds: 0

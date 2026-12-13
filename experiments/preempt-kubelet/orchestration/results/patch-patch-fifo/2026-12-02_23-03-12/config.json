@@ -1,0 +1,29 @@
+{
+  "experimentName": "2026-12-02_23-03-12",
+  "testType": "RTResource",
+  "kubeletType": "Preemptive",
+  "preemptive": {
+    "priorityBandsEnabled": false,
+    "priorityBandsStealingEnabled": false,
+    "podWorkerFifoSchedulingEnabled": true,
+    "criticalityLabel": "criticality",
+    "criticalityMaxLevel": 1,
+    "criticalityMinLevel": 80,
+    "priorityBands": null
+  },
+  "namespace": "default",
+  "numberOfServices": 10,
+  "iterations": 30,
+  "numberOfInterferingResources": 70,
+  "deployStress": false,
+  "preemptK8sController": {
+    "namespace": "realtime",
+    "podName": "preempt-k8s-0"
+  },
+  "loki": {
+    "namespace": "observability",
+    "name": "loki"
+  },
+  "experimentNode": "dessertw2",
+  "kubeletLogsVerbosity": 4
+}

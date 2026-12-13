@@ -1,0 +1,7 @@
+Run kubelet-logs: 42 pods, mode: bands disabled
+WARNING: 13 pods with missing timestamps, all pods were running inside the window: ['interfering-55-57', 'interfering-57-66', 'knservice-8-8', 'interfering-71-39', 'interfering-16-22']
+
+band      pods      avg wait      max wait  avg creation   arrival->1st sync end
+high         6        0.2 ms        0.3 ms      661.8 ms                992.4 ms
+medium      16        0.2 ms        0.8 ms      503.6 ms                954.2 ms
+low         20        0.3 ms        1.6 ms      782.1 ms                995.3 ms

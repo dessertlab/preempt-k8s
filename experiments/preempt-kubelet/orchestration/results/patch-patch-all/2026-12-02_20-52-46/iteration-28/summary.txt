@@ -1,0 +1,14 @@
+Run kubelet-logs: 80 pods, mode: bands enabled
+WARNING: 8 pods with missing timestamps, all pods were running inside the window: ['interfering-72-59', 'interfering-27-26', 'interfering-74-55', 'interfering-27-34', 'interfering-27-7']
+
+Peak used slots: total 8 (N=8), high 4, medium 3, low 2
+Expected limits (with stealing): total 8, high 8, medium 4, low 2
+Limit violations: 0
+
+band      pods      avg wait      max wait  avg creation   arrival->1st sync end
+high        10      498.2 ms     1863.8 ms     1401.1 ms               1899.1 ms
+medium      35     5554.1 ms    14509.1 ms      935.8 ms               6860.6 ms
+low         35     5764.1 ms    14293.6 ms      917.9 ms               7027.1 ms
+
+Order inversions within a band: 0
+Pods dequeued while a more critical pod was waiting: 35 (allowed by the guaranteed shares)

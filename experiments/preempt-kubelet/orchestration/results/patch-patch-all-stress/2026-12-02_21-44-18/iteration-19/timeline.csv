@@ -1,0 +1,321 @@
+time,event,used_high,used_medium,used_low,waiting_high,waiting_medium,waiting_low,inCreation
+2026-12-02T22:18:45.486526,SyncLoop (ADD): pods enqueued,0,0,0,0,1,0,0
+2026-12-02T22:18:45.487766,"SyncLoop (ADD): waiting pods started, if any",0,1,0,0,0,0,1
+2026-12-02T22:18:45.643661,SyncLoop (ADD): pods enqueued,0,1,0,0,1,0,1
+2026-12-02T22:18:45.644004,"SyncLoop (ADD): waiting pods started, if any",0,2,0,0,0,0,2
+2026-12-02T22:18:45.662614,SyncLoop (ADD): pods enqueued,0,2,0,0,0,1,2
+2026-12-02T22:18:45.664474,"SyncLoop (ADD): waiting pods started, if any",0,2,1,0,0,0,3
+2026-12-02T22:18:45.718064,SyncLoop (ADD): pods enqueued,0,2,1,0,1,0,3
+2026-12-02T22:18:45.719359,"SyncLoop (ADD): waiting pods started, if any",0,3,1,0,0,0,4
+2026-12-02T22:18:45.826461,SyncLoop (ADD): pods enqueued,0,3,1,0,1,0,4
+2026-12-02T22:18:45.826663,"SyncLoop (ADD): waiting pods started, if any",0,3,1,0,1,0,4
+2026-12-02T22:18:46.113456,SyncLoop (ADD): pods enqueued,0,3,1,0,1,1,4
+2026-12-02T22:18:46.113868,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,1,0,5
+2026-12-02T22:18:46.196882,SyncLoop (ADD): pods enqueued,0,3,2,0,1,1,5
+2026-12-02T22:18:46.196906,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,1,1,5
+2026-12-02T22:18:46.248182,SyncLoop (ADD): pods enqueued,0,3,2,0,1,2,5
+2026-12-02T22:18:46.248205,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,1,2,5
+2026-12-02T22:18:46.257367,SyncLoop (ADD): pods enqueued,0,3,2,0,2,2,5
+2026-12-02T22:18:46.257392,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,2,2,5
+2026-12-02T22:18:46.352303,SyncLoop (ADD): pods enqueued,0,3,2,0,2,3,5
+2026-12-02T22:18:46.352359,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,2,3,5
+2026-12-02T22:18:46.439628,SyncLoop (ADD): pods enqueued,0,3,2,0,2,4,5
+2026-12-02T22:18:46.439677,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,2,4,5
+2026-12-02T22:18:46.536916,SyncLoop (ADD): pods enqueued,0,3,2,0,3,4,5
+2026-12-02T22:18:46.536939,"SyncLoop (ADD): waiting pods started, if any",0,3,2,0,3,4,5
+2026-12-02T22:18:46.727798,SyncLoop (ADD): pods enqueued,0,3,2,1,3,4,5
+2026-12-02T22:18:46.728582,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,3,4,6
+2026-12-02T22:18:46.749830,SyncLoop (ADD): pods enqueued,1,3,2,0,3,5,6
+2026-12-02T22:18:46.749855,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,3,5,6
+2026-12-02T22:18:46.789216,SyncLoop (ADD): pods enqueued,1,3,2,0,4,5,6
+2026-12-02T22:18:46.789239,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,4,5,6
+2026-12-02T22:18:46.857084,SyncLoop (ADD): pods enqueued,1,3,2,0,4,6,6
+2026-12-02T22:18:46.857109,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,4,6,6
+2026-12-02T22:18:46.898926,SyncLoop (ADD): pods enqueued,1,3,2,0,5,6,6
+2026-12-02T22:18:46.899211,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,5,6,6
+2026-12-02T22:18:46.950635,SyncLoop (ADD): pods enqueued,1,3,2,0,5,7,6
+2026-12-02T22:18:46.950885,"SyncLoop (ADD): waiting pods started, if any",1,3,2,0,5,7,6
+2026-12-02T22:18:46.997172,SyncLoop (podDoneCh): pod creation done,1,2,2,0,5,7,5
+2026-12-02T22:18:46.997208,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,5,7,5
+2026-12-02T22:18:47.116710,SyncLoop (ADD): pods enqueued,1,2,2,0,5,8,5
+2026-12-02T22:18:47.116733,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,5,8,5
+2026-12-02T22:18:47.155531,SyncLoop (podDoneCh): pod creation done,1,2,1,0,5,8,4
+2026-12-02T22:18:47.156098,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,5,7,5
+2026-12-02T22:18:47.173005,SyncLoop (podDoneCh): pod creation done,1,1,2,0,5,7,4
+2026-12-02T22:18:47.173561,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,4,7,5
+2026-12-02T22:18:47.204300,SyncLoop (podDoneCh): pod creation done,1,1,2,0,4,7,4
+2026-12-02T22:18:47.204759,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,3,7,5
+2026-12-02T22:18:47.206457,SyncLoop (ADD): pods enqueued,1,2,2,0,3,8,5
+2026-12-02T22:18:47.206481,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,3,8,5
+2026-12-02T22:18:47.289175,SyncLoop (ADD): pods enqueued,1,2,2,0,4,8,5
+2026-12-02T22:18:47.289198,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,4,8,5
+2026-12-02T22:18:47.349290,SyncLoop (ADD): pods enqueued,1,2,2,0,5,8,5
+2026-12-02T22:18:47.349314,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,5,8,5
+2026-12-02T22:18:47.429188,SyncLoop (ADD): pods enqueued,1,2,2,0,5,9,5
+2026-12-02T22:18:47.429211,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,5,9,5
+2026-12-02T22:18:47.436409,SyncLoop (ADD): pods enqueued,1,2,2,0,5,10,5
+2026-12-02T22:18:47.436445,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,5,10,5
+2026-12-02T22:18:47.456577,SyncLoop (ADD): pods enqueued,1,2,2,0,5,11,5
+2026-12-02T22:18:47.456601,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,5,11,5
+2026-12-02T22:18:47.505065,SyncLoop (ADD): pods enqueued,1,2,2,0,6,11,5
+2026-12-02T22:18:47.505089,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,6,11,5
+2026-12-02T22:18:47.509972,SyncLoop (ADD): pods enqueued,1,2,2,0,6,12,5
+2026-12-02T22:18:47.509996,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,6,12,5
+2026-12-02T22:18:47.517491,SyncLoop (ADD): pods enqueued,1,2,2,0,6,13,5
+2026-12-02T22:18:47.517514,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,6,13,5
+2026-12-02T22:18:47.540932,SyncLoop (ADD): pods enqueued,1,2,2,0,6,14,5
+2026-12-02T22:18:47.540958,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,6,14,5
+2026-12-02T22:18:47.589508,SyncLoop (ADD): pods enqueued,1,2,2,0,7,14,5
+2026-12-02T22:18:47.589535,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,7,14,5
+2026-12-02T22:18:47.593355,SyncLoop (ADD): pods enqueued,1,2,2,0,8,14,5
+2026-12-02T22:18:47.593560,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,14,5
+2026-12-02T22:18:47.621327,SyncLoop (ADD): pods enqueued,1,2,2,0,8,15,5
+2026-12-02T22:18:47.621545,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,15,5
+2026-12-02T22:18:47.669353,SyncLoop (ADD): pods enqueued,1,2,2,0,8,16,5
+2026-12-02T22:18:47.669378,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,16,5
+2026-12-02T22:18:47.678394,SyncLoop (podDoneCh): pod creation done,1,2,1,0,8,16,4
+2026-12-02T22:18:47.679019,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,8,15,5
+2026-12-02T22:18:47.689356,SyncLoop (ADD): pods enqueued,1,2,2,0,8,16,5
+2026-12-02T22:18:47.689378,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,16,5
+2026-12-02T22:18:47.699058,SyncLoop (ADD): pods enqueued,1,2,2,0,8,17,5
+2026-12-02T22:18:47.699080,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,17,5
+2026-12-02T22:18:47.701264,SyncLoop (ADD): pods enqueued,1,2,2,0,8,18,5
+2026-12-02T22:18:47.701474,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,18,5
+2026-12-02T22:18:47.726132,SyncLoop (ADD): pods enqueued,1,2,2,0,8,19,5
+2026-12-02T22:18:47.726348,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,19,5
+2026-12-02T22:18:47.769240,SyncLoop (ADD): pods enqueued,1,2,2,0,8,20,5
+2026-12-02T22:18:47.769264,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,8,20,5
+2026-12-02T22:18:47.813420,SyncLoop (ADD): pods enqueued,1,2,2,0,9,20,5
+2026-12-02T22:18:47.813457,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,9,20,5
+2026-12-02T22:18:47.889023,SyncLoop (ADD): pods enqueued,1,2,2,0,10,20,5
+2026-12-02T22:18:47.889047,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,10,20,5
+2026-12-02T22:18:47.890912,SyncLoop (ADD): pods enqueued,1,2,2,0,11,20,5
+2026-12-02T22:18:47.890934,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,11,20,5
+2026-12-02T22:18:47.958799,SyncLoop (ADD): pods enqueued,1,2,2,0,12,20,5
+2026-12-02T22:18:47.958829,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,12,20,5
+2026-12-02T22:18:47.959152,SyncLoop (ADD): pods enqueued,1,2,2,0,13,20,5
+2026-12-02T22:18:47.959191,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,13,20,5
+2026-12-02T22:18:48.022779,SyncLoop (ADD): pods enqueued,1,2,2,0,14,20,5
+2026-12-02T22:18:48.022803,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,14,20,5
+2026-12-02T22:18:48.084415,SyncLoop (ADD): pods enqueued,1,2,2,0,15,20,5
+2026-12-02T22:18:48.084680,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,15,20,5
+2026-12-02T22:18:48.085334,SyncLoop (ADD): pods enqueued,1,2,2,0,15,21,5
+2026-12-02T22:18:48.085525,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,15,21,5
+2026-12-02T22:18:48.211935,SyncLoop (ADD): pods enqueued,1,2,2,0,15,22,5
+2026-12-02T22:18:48.212405,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,15,22,5
+2026-12-02T22:18:48.213100,SyncLoop (ADD): pods enqueued,1,2,2,0,15,23,5
+2026-12-02T22:18:48.213324,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,15,23,5
+2026-12-02T22:18:48.217437,SyncLoop (ADD): pods enqueued,1,2,2,0,16,23,5
+2026-12-02T22:18:48.217656,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,16,23,5
+2026-12-02T22:18:48.220919,SyncLoop (ADD): pods enqueued,1,2,2,0,17,23,5
+2026-12-02T22:18:48.221128,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,17,23,5
+2026-12-02T22:18:48.250114,SyncLoop (ADD): pods enqueued,1,2,2,0,18,23,5
+2026-12-02T22:18:48.250170,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,18,23,5
+2026-12-02T22:18:48.261925,SyncLoop (ADD): pods enqueued,1,2,2,0,19,23,5
+2026-12-02T22:18:48.262209,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,19,23,5
+2026-12-02T22:18:48.285703,SyncLoop (ADD): pods enqueued,1,2,2,1,19,23,5
+2026-12-02T22:18:48.288600,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,19,23,6
+2026-12-02T22:18:48.319663,SyncLoop (ADD): pods enqueued,2,2,2,0,20,23,6
+2026-12-02T22:18:48.319687,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,20,23,6
+2026-12-02T22:18:48.364155,SyncLoop (ADD): pods enqueued,2,2,2,0,20,24,6
+2026-12-02T22:18:48.364178,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,20,24,6
+2026-12-02T22:18:48.435643,SyncLoop (ADD): pods enqueued,2,2,2,0,20,25,6
+2026-12-02T22:18:48.435695,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,20,25,6
+2026-12-02T22:18:48.437967,SyncLoop (ADD): pods enqueued,2,2,2,0,21,25,6
+2026-12-02T22:18:48.437990,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,21,25,6
+2026-12-02T22:18:48.483685,SyncLoop (ADD): pods enqueued,2,2,2,0,22,25,6
+2026-12-02T22:18:48.483709,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,22,25,6
+2026-12-02T22:18:48.539799,SyncLoop (podDoneCh): pod creation done,1,2,2,0,22,25,5
+2026-12-02T22:18:48.539837,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,22,25,5
+2026-12-02T22:18:48.597004,SyncLoop (ADD): pods enqueued,1,2,2,0,23,25,5
+2026-12-02T22:18:48.597028,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,23,25,5
+2026-12-02T22:18:48.613097,SyncLoop (ADD): pods enqueued,1,2,2,0,23,26,5
+2026-12-02T22:18:48.613120,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,23,26,5
+2026-12-02T22:18:48.616416,SyncLoop (ADD): pods enqueued,1,2,2,0,24,26,5
+2026-12-02T22:18:48.616461,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,24,26,5
+2026-12-02T22:18:48.629294,SyncLoop (ADD): pods enqueued,1,2,2,0,25,26,5
+2026-12-02T22:18:48.629370,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,25,26,5
+2026-12-02T22:18:48.695478,SyncLoop (ADD): pods enqueued,1,2,2,0,25,27,5
+2026-12-02T22:18:48.695697,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,25,27,5
+2026-12-02T22:18:48.732516,SyncLoop (ADD): pods enqueued,1,2,2,0,26,27,5
+2026-12-02T22:18:48.732780,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,26,27,5
+2026-12-02T22:18:48.788668,SyncLoop (ADD): pods enqueued,1,2,2,0,27,27,5
+2026-12-02T22:18:48.788693,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,27,27,5
+2026-12-02T22:18:48.805690,SyncLoop (ADD): pods enqueued,1,2,2,0,27,28,5
+2026-12-02T22:18:48.805713,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,27,28,5
+2026-12-02T22:18:48.814329,SyncLoop (podDoneCh): pod creation done,1,1,2,0,27,28,4
+2026-12-02T22:18:48.814808,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,26,28,5
+2026-12-02T22:18:48.826587,SyncLoop (podDoneCh): pod creation done,1,2,1,0,26,28,4
+2026-12-02T22:18:48.827035,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,26,27,5
+2026-12-02T22:18:48.830545,SyncLoop (ADD): pods enqueued,1,2,2,0,26,28,5
+2026-12-02T22:18:48.830568,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,26,28,5
+2026-12-02T22:18:48.849184,SyncLoop (ADD): pods enqueued,1,2,2,0,26,29,5
+2026-12-02T22:18:48.849243,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,26,29,5
+2026-12-02T22:18:48.854709,SyncLoop (ADD): pods enqueued,1,2,2,0,26,30,5
+2026-12-02T22:18:48.854732,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,26,30,5
+2026-12-02T22:18:48.863865,SyncLoop (ADD): pods enqueued,1,2,2,0,27,30,5
+2026-12-02T22:18:48.863891,"SyncLoop (ADD): waiting pods started, if any",1,2,2,0,27,30,5
+2026-12-02T22:18:48.867682,SyncLoop (ADD): pods enqueued,1,2,2,1,27,30,5
+2026-12-02T22:18:48.868308,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,27,30,6
+2026-12-02T22:18:48.893650,SyncLoop (podDoneCh): pod creation done,2,1,2,0,27,30,5
+2026-12-02T22:18:48.895053,"SyncLoop (podDoneCh): waiting pods started, if any",2,2,2,0,26,30,6
+2026-12-02T22:18:48.903027,SyncLoop (ADD): pods enqueued,2,2,2,0,27,30,6
+2026-12-02T22:18:48.903059,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,27,30,6
+2026-12-02T22:18:48.944483,SyncLoop (ADD): pods enqueued,2,2,2,0,28,30,6
+2026-12-02T22:18:48.944506,"SyncLoop (ADD): waiting pods started, if any",2,2,2,0,28,30,6
+2026-12-02T22:18:49.005795,SyncLoop (ADD): pods enqueued,2,2,2,1,28,30,6
+2026-12-02T22:18:49.007571,"SyncLoop (ADD): waiting pods started, if any",3,2,2,0,28,30,7
+2026-12-02T22:18:49.354406,SyncLoop (ADD): pods enqueued,3,2,2,1,28,30,7
+2026-12-02T22:18:49.355035,"SyncLoop (ADD): waiting pods started, if any",4,2,2,0,28,30,8
+2026-12-02T22:18:49.356371,SyncLoop (podDoneCh): pod creation done,4,2,1,0,28,30,7
+2026-12-02T22:18:49.356792,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,0,28,29,8
+2026-12-02T22:18:49.537151,SyncLoop (ADD): pods enqueued,4,2,2,1,28,29,8
+2026-12-02T22:18:49.537198,"SyncLoop (ADD): waiting pods started, if any",4,2,2,1,28,29,8
+2026-12-02T22:18:49.648230,SyncLoop (ADD): pods enqueued,4,2,2,2,28,29,8
+2026-12-02T22:18:49.648457,"SyncLoop (ADD): waiting pods started, if any",4,2,2,2,28,29,8
+2026-12-02T22:18:49.914876,SyncLoop (ADD): pods enqueued,4,2,2,3,28,29,8
+2026-12-02T22:18:49.914901,"SyncLoop (ADD): waiting pods started, if any",4,2,2,3,28,29,8
+2026-12-02T22:18:50.103720,SyncLoop (ADD): pods enqueued,4,2,2,4,28,29,8
+2026-12-02T22:18:50.103975,"SyncLoop (ADD): waiting pods started, if any",4,2,2,4,28,29,8
+2026-12-02T22:18:50.191004,SyncLoop (ADD): pods enqueued,4,2,2,5,28,29,8
+2026-12-02T22:18:50.191026,"SyncLoop (ADD): waiting pods started, if any",4,2,2,5,28,29,8
+2026-12-02T22:18:50.410347,SyncLoop (podDoneCh): pod creation done,3,2,2,5,28,29,7
+2026-12-02T22:18:50.411285,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,4,28,29,8
+2026-12-02T22:18:50.959953,SyncLoop (podDoneCh): pod creation done,4,1,2,4,28,29,7
+2026-12-02T22:18:50.960554,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,4,27,29,8
+2026-12-02T22:18:51.086005,SyncLoop (podDoneCh): pod creation done,4,2,1,4,27,29,7
+2026-12-02T22:18:51.086587,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,4,27,28,8
+2026-12-02T22:18:51.397720,SyncLoop (podDoneCh): pod creation done,3,2,2,4,27,28,7
+2026-12-02T22:18:51.398987,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,3,27,28,8
+2026-12-02T22:18:51.483455,SyncLoop (podDoneCh): pod creation done,4,1,2,3,27,28,7
+2026-12-02T22:18:51.484576,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,3,26,28,8
+2026-12-02T22:18:51.817552,SyncLoop (podDoneCh): pod creation done,3,2,2,3,26,28,7
+2026-12-02T22:18:51.818446,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,2,26,28,8
+2026-12-02T22:18:51.959897,SyncLoop (podDoneCh): pod creation done,3,2,2,2,26,28,7
+2026-12-02T22:18:51.960725,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,1,26,28,8
+2026-12-02T22:18:51.971652,SyncLoop (podDoneCh): pod creation done,4,2,1,1,26,28,7
+2026-12-02T22:18:51.972218,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,1,26,27,8
+2026-12-02T22:18:53.101018,SyncLoop (podDoneCh): pod creation done,3,2,2,1,26,27,7
+2026-12-02T22:18:53.102938,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,0,26,27,8
+2026-12-02T22:18:53.347165,SyncLoop (podDoneCh): pod creation done,4,1,2,0,26,27,7
+2026-12-02T22:18:53.348966,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,0,25,27,8
+2026-12-02T22:18:53.350139,SyncLoop (podDoneCh): pod creation done,4,2,1,0,25,27,7
+2026-12-02T22:18:53.352921,"SyncLoop (podDoneCh): waiting pods started, if any",4,2,2,0,25,26,8
+2026-12-02T22:18:54.078800,SyncLoop (podDoneCh): pod creation done,3,2,2,0,25,26,7
+2026-12-02T22:18:54.078841,"SyncLoop (podDoneCh): waiting pods started, if any",3,2,2,0,25,26,7
+2026-12-02T22:18:54.255310,SyncLoop (podDoneCh): pod creation done,3,1,2,0,25,26,6
+2026-12-02T22:18:54.256240,"SyncLoop (podDoneCh): waiting pods started, if any",3,2,2,0,24,26,7
+2026-12-02T22:18:54.444558,SyncLoop (podDoneCh): pod creation done,3,2,1,0,24,26,6
+2026-12-02T22:18:54.445554,"SyncLoop (podDoneCh): waiting pods started, if any",3,2,2,0,24,25,7
+2026-12-02T22:18:54.471717,SyncLoop (podDoneCh): pod creation done,2,2,2,0,24,25,6
+2026-12-02T22:18:54.471779,"SyncLoop (podDoneCh): waiting pods started, if any",2,2,2,0,24,25,6
+2026-12-02T22:18:54.786401,SyncLoop (podDoneCh): pod creation done,1,2,2,0,24,25,5
+2026-12-02T22:18:54.786439,"SyncLoop (podDoneCh): waiting pods started, if any",1,2,2,0,24,25,5
+2026-12-02T22:18:55.303755,SyncLoop (podDoneCh): pod creation done,0,2,2,0,24,25,4
+2026-12-02T22:18:55.303824,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,24,25,4
+2026-12-02T22:18:55.454412,SyncLoop (podDoneCh): pod creation done,0,2,1,0,24,25,3
+2026-12-02T22:18:55.455237,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,24,24,4
+2026-12-02T22:18:55.487645,SyncLoop (podDoneCh): pod creation done,0,1,2,0,24,24,3
+2026-12-02T22:18:55.488377,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,23,24,4
+2026-12-02T22:18:55.869703,SyncLoop (podDoneCh): pod creation done,0,1,2,0,23,24,3
+2026-12-02T22:18:55.870841,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,22,24,4
+2026-12-02T22:18:56.100286,SyncLoop (podDoneCh): pod creation done,0,2,1,0,22,24,3
+2026-12-02T22:18:56.101297,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,22,23,4
+2026-12-02T22:18:57.073680,SyncLoop (podDoneCh): pod creation done,0,2,1,0,22,23,3
+2026-12-02T22:18:57.074826,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,22,22,4
+2026-12-02T22:18:57.134164,SyncLoop (podDoneCh): pod creation done,0,1,2,0,22,22,3
+2026-12-02T22:18:57.134836,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,21,22,4
+2026-12-02T22:18:57.296050,SyncLoop (podDoneCh): pod creation done,0,1,2,0,21,22,3
+2026-12-02T22:18:57.296702,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,20,22,4
+2026-12-02T22:18:57.549103,SyncLoop (podDoneCh): pod creation done,0,2,1,0,20,22,3
+2026-12-02T22:18:57.551259,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,20,21,4
+2026-12-02T22:18:58.514668,SyncLoop (podDoneCh): pod creation done,0,2,1,0,20,21,3
+2026-12-02T22:18:58.515629,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,20,20,4
+2026-12-02T22:18:58.697231,SyncLoop (podDoneCh): pod creation done,0,1,2,0,20,20,3
+2026-12-02T22:18:58.698283,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,19,20,4
+2026-12-02T22:18:58.786718,SyncLoop (podDoneCh): pod creation done,0,1,2,0,19,20,3
+2026-12-02T22:18:58.787635,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,18,20,4
+2026-12-02T22:18:59.063117,SyncLoop (podDoneCh): pod creation done,0,2,1,0,18,20,3
+2026-12-02T22:18:59.064069,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,18,19,4
+2026-12-02T22:19:00.112745,SyncLoop (podDoneCh): pod creation done,0,2,1,0,18,19,3
+2026-12-02T22:19:00.114111,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,18,18,4
+2026-12-02T22:19:00.227473,SyncLoop (podDoneCh): pod creation done,0,1,2,0,18,18,3
+2026-12-02T22:19:00.228325,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,17,18,4
+2026-12-02T22:19:00.243578,SyncLoop (podDoneCh): pod creation done,0,1,2,0,17,18,3
+2026-12-02T22:19:00.244289,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,16,18,4
+2026-12-02T22:19:00.517819,SyncLoop (podDoneCh): pod creation done,0,2,1,0,16,18,3
+2026-12-02T22:19:00.518738,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,16,17,4
+2026-12-02T22:19:01.768630,SyncLoop (podDoneCh): pod creation done,0,2,1,0,16,17,3
+2026-12-02T22:19:01.769457,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,16,16,4
+2026-12-02T22:19:01.871299,SyncLoop (podDoneCh): pod creation done,0,1,2,0,16,16,3
+2026-12-02T22:19:01.872116,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,15,16,4
+2026-12-02T22:19:01.882589,SyncLoop (podDoneCh): pod creation done,0,1,2,0,15,16,3
+2026-12-02T22:19:01.883339,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,14,16,4
+2026-12-02T22:19:02.078450,SyncLoop (podDoneCh): pod creation done,0,2,1,0,14,16,3
+2026-12-02T22:19:02.079775,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,14,15,4
+2026-12-02T22:19:03.332191,SyncLoop (podDoneCh): pod creation done,0,2,1,0,14,15,3
+2026-12-02T22:19:03.333516,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,14,14,4
+2026-12-02T22:19:03.668219,SyncLoop (podDoneCh): pod creation done,0,1,2,0,14,14,3
+2026-12-02T22:19:03.669014,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,13,14,4
+2026-12-02T22:19:03.726786,SyncLoop (podDoneCh): pod creation done,0,2,1,0,13,14,3
+2026-12-02T22:19:03.732325,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,13,13,4
+2026-12-02T22:19:03.738269,SyncLoop (podDoneCh): pod creation done,0,1,2,0,13,13,3
+2026-12-02T22:19:03.742439,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,12,13,4
+2026-12-02T22:19:04.800841,SyncLoop (podDoneCh): pod creation done,0,2,1,0,12,13,3
+2026-12-02T22:19:04.801873,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,12,12,4
+2026-12-02T22:19:05.328407,SyncLoop (podDoneCh): pod creation done,0,1,2,0,12,12,3
+2026-12-02T22:19:05.330215,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,11,12,4
+2026-12-02T22:19:05.335202,SyncLoop (podDoneCh): pod creation done,0,1,2,0,11,12,3
+2026-12-02T22:19:05.336006,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,10,12,4
+2026-12-02T22:19:05.401001,SyncLoop (podDoneCh): pod creation done,0,2,1,0,10,12,3
+2026-12-02T22:19:05.401763,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,10,11,4
+2026-12-02T22:19:06.401432,SyncLoop (podDoneCh): pod creation done,0,2,1,0,10,11,3
+2026-12-02T22:19:06.402330,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,10,10,4
+2026-12-02T22:19:06.946335,SyncLoop (podDoneCh): pod creation done,0,1,2,0,10,10,3
+2026-12-02T22:19:06.947213,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,9,10,4
+2026-12-02T22:19:07.218794,SyncLoop (podDoneCh): pod creation done,0,2,1,0,9,10,3
+2026-12-02T22:19:07.219794,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,9,9,4
+2026-12-02T22:19:07.269764,SyncLoop (podDoneCh): pod creation done,0,1,2,0,9,9,3
+2026-12-02T22:19:07.271299,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,8,9,4
+2026-12-02T22:19:08.202608,SyncLoop (podDoneCh): pod creation done,0,2,1,0,8,9,3
+2026-12-02T22:19:08.203481,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,8,8,4
+2026-12-02T22:19:08.483759,SyncLoop (podDoneCh): pod creation done,0,1,2,0,8,8,3
+2026-12-02T22:19:08.484659,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,7,8,4
+2026-12-02T22:19:08.817006,SyncLoop (podDoneCh): pod creation done,0,1,2,0,7,8,3
+2026-12-02T22:19:08.817956,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,6,8,4
+2026-12-02T22:19:08.830221,SyncLoop (podDoneCh): pod creation done,0,2,1,0,6,8,3
+2026-12-02T22:19:08.832626,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,6,7,4
+2026-12-02T22:19:09.688663,SyncLoop (podDoneCh): pod creation done,0,2,1,0,6,7,3
+2026-12-02T22:19:09.689603,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,6,6,4
+2026-12-02T22:19:09.982387,SyncLoop (podDoneCh): pod creation done,0,1,2,0,6,6,3
+2026-12-02T22:19:09.983368,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,5,6,4
+2026-12-02T22:19:10.374094,SyncLoop (podDoneCh): pod creation done,0,1,2,0,5,6,3
+2026-12-02T22:19:10.375381,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,4,6,4
+2026-12-02T22:19:10.630896,SyncLoop (podDoneCh): pod creation done,0,2,1,0,4,6,3
+2026-12-02T22:19:10.632083,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,4,5,4
+2026-12-02T22:19:11.533565,SyncLoop (podDoneCh): pod creation done,0,2,1,0,4,5,3
+2026-12-02T22:19:11.534570,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,4,4,4
+2026-12-02T22:19:11.725524,SyncLoop (podDoneCh): pod creation done,0,1,2,0,4,4,3
+2026-12-02T22:19:11.726724,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,3,4,4
+2026-12-02T22:19:11.882952,SyncLoop (podDoneCh): pod creation done,0,1,2,0,3,4,3
+2026-12-02T22:19:11.884614,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,2,4,4
+2026-12-02T22:19:11.979694,SyncLoop (podDoneCh): pod creation done,0,2,1,0,2,4,3
+2026-12-02T22:19:11.999521,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,2,3,4
+2026-12-02T22:19:13.339387,SyncLoop (podDoneCh): pod creation done,0,2,1,0,2,3,3
+2026-12-02T22:19:13.341153,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,2,2,4
+2026-12-02T22:19:13.427669,SyncLoop (podDoneCh): pod creation done,0,1,2,0,2,2,3
+2026-12-02T22:19:13.428692,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,1,2,4
+2026-12-02T22:19:13.848819,SyncLoop (podDoneCh): pod creation done,0,1,2,0,1,2,3
+2026-12-02T22:19:13.850307,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,0,2,4
+2026-12-02T22:19:13.892819,SyncLoop (podDoneCh): pod creation done,0,2,1,0,0,2,3
+2026-12-02T22:19:13.893727,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,0,1,4
+2026-12-02T22:19:15.351780,SyncLoop (podDoneCh): pod creation done,0,2,1,0,0,1,3
+2026-12-02T22:19:15.352985,"SyncLoop (podDoneCh): waiting pods started, if any",0,2,2,0,0,0,4
+2026-12-02T22:19:15.363816,SyncLoop (podDoneCh): pod creation done,0,1,2,0,0,0,3
+2026-12-02T22:19:15.363857,"SyncLoop (podDoneCh): waiting pods started, if any",0,1,2,0,0,0,3
+2026-12-02T22:19:15.921472,SyncLoop (podDoneCh): pod creation done,0,0,2,0,0,0,2
+2026-12-02T22:19:15.921510,"SyncLoop (podDoneCh): waiting pods started, if any",0,0,2,0,0,0,2
+2026-12-02T22:19:15.949677,SyncLoop (podDoneCh): pod creation done,0,0,1,0,0,0,1
+2026-12-02T22:19:15.949714,"SyncLoop (podDoneCh): waiting pods started, if any",0,0,1,0,0,0,1
+2026-12-02T22:19:16.555434,SyncLoop (podDoneCh): pod creation done,0,0,0,0,0,0,0
+2026-12-02T22:19:16.555475,"SyncLoop (podDoneCh): waiting pods started, if any",0,0,0,0,0,0,0
