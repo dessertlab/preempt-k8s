@@ -17,6 +17,8 @@ Output files in ./results/analysis-plots/<index>, where <index> is the run posit
   ablation.pdf            - vanilla-vanilla, patch-vanilla, patch-patch-bands-fifo, patch-patch-fifo, patch-patch-bands
   stress-comparison.pdf   - stress counterpart of comparison.pdf
   stress-ablation.pdf     - stress counterpart of ablation.pdf
+  comparison.csv          - box plot statistics of comparison.pdf, one row per scenario and interval (ms)
+  stress-comparison.csv   - box plot statistics of stress-comparison.pdf
 """
 
 
@@ -30,6 +32,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib import cbook
 
 
 # --------------------------------------------------------------------------
@@ -107,6 +110,9 @@ FIG_HEIGHT = 4.5
 FIG_WIDTH_PER_SCENARIO = 1.9
 FIG_WIDTH_EXTRA = 1.2
 
+# Box plot statistics file, values in ms
+STATS_HEADER = ["scenario", "run", "label", "interval", "count", "median_ms", "q1_ms", "q3_ms", "iqr_ms",
+                "whisker_low_ms", "whisker_high_ms", "outliers", "mean_ms", "min_ms", "max_ms"]
 
 # --------------------------------------------------------------------------
 # Utility Functions
@@ -235,6 +241,41 @@ def write_plot(path, data, labels):
 
 
 # --------------------------------------------------------------------------
+# Statistics Writing Function
+# --------------------------------------------------------------------------
+
+
+def write_stats(path, scenarios, runs, labels, data):
+    """
+    Write the statistics drawn in the box plot, one row per scenario and interval.
+    Quartiles and whiskers follow the matplotlib box plot definition (whiskers at 1.5 IQR).
+    """
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(STATS_HEADER)
+        for scenario, run, label, intervals in zip(scenarios, runs, labels, data):
+            for name, values in zip(INTERVAL_NAMES, intervals):
+                stats = cbook.boxplot_stats(values)[0]
+                writer.writerow([
+                    scenario,
+                    run,
+                    label,
+                    name,
+                    len(values),
+                    round(stats["med"] * 1000, 3),
+                    round(stats["q1"] * 1000, 3),
+                    round(stats["q3"] * 1000, 3),
+                    round(stats["iqr"] * 1000, 3),
+                    round(stats["whislo"] * 1000, 3),
+                    round(stats["whishi"] * 1000, 3),
+                    len(stats["fliers"]),
+                    round(stats["mean"] * 1000, 3),
+                    round(min(values) * 1000, 3),
+                    round(max(values) * 1000, 3),
+                ])
+
+
+# --------------------------------------------------------------------------
 # Main Function
 # --------------------------------------------------------------------------
 
@@ -249,6 +290,7 @@ def main():
 
     for file_name, scenarios, labels in PLOTS:
         data = []
+        runs = []
         missing = []
         for scenario in scenarios:
             run_dir = get_run_dir(scenario, args.run)
@@ -260,6 +302,7 @@ def main():
                 missing.append(scenario)
                 continue
             print(f"  {scenario}: {run_dir.name}")
+            runs.append(run_dir.name)
             data.append(load_intervals(events_path))
 
         if missing:
@@ -270,6 +313,11 @@ def main():
         path = output_dir / file_name
         write_plot(path, data, labels)
         print(f"Plot written to {path}")
+        print("")
+        
+        stats_path = output_dir / f"{Path(file_name).stem}.csv"
+        write_stats(stats_path, scenarios, runs, labels, data)
+        print(f"Statistics written to {stats_path}")
         print("")
 
 
